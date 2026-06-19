@@ -130,3 +130,4 @@ Open your browser and navigate to: **`http://localhost:5000`**
   * Upload a custom photo to classify it and see the metrics in real time.
 * **Image Preprocessing**: Page illustrating how the pipeline alters raw images into edge maps.
 * **Matching & Dating**: Upload an image filename (e.g. `33.jpg`, `36.jpg`, `37.jpg`, etc.) on the test portal to search the database and find its translation and century period from the records.
+# inscription
