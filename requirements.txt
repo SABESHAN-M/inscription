@@ -1,0 +1,25 @@
+# ─────────────────────────────────────────────
+# Inscription Project – Python Dependencies
+# Generated: 2026-02-24
+# ─────────────────────────────────────────────
+
+# Web framework
+Flask>=2.3.0
+
+# WSGI utilities (included with Flask, pinned for clarity)
+Werkzeug>=2.3.0
+
+# MySQL database connector
+mysql-connector-python>=8.0.33
+
+# Numerical computing (used for image array operations)
+numpy>=1.24.0
+
+# Data analysis (CSV reading with pd.read_csv)
+pandas>=2.0.0
+
+# Computer Vision – image preprocessing & classification pipeline
+opencv-python>=4.8.0
+
+# DOCX text extraction (used in test1.py)
+docx2txt>=0.8

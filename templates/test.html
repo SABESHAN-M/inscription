@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="utf-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>Testing – Inscription Detector</title>
+   <meta name="description" content="Upload an inscription image to detect and decode it.">
+   <link rel="stylesheet" href="../static/css/bootstrap.min.css">
+   <link rel="stylesheet" href="../static/css/style.css">
+   <link rel="stylesheet" href="../static/css/responsive.css">
+   <link rel="icon" href="../static/images/fevicon.png" type="image/gif">
+   <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
+   <link
+      href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;800&family=Sen:wght@400;700;800&display=swap"
+      rel="stylesheet">
+   <style>
+      body {
+         font-family: 'Raleway', sans-serif;
+         background: #fdf5e4;
+      }
+
+      /* Navbar */
+      .main-navbar {
+         background: #1a1a2e !important;
+         padding: 14px 0;
+      }
+
+      .main-navbar .navbar-brand {
+         font-size: 1.35rem;
+         font-weight: 800;
+         color: #fff !important;
+      }
+
+      .main-navbar .nav-link {
+         color: rgba(255, 255, 255, 0.8) !important;
+         font-weight: 600;
+         margin: 0 5px;
+         transition: color 0.2s;
+      }
+
+      .main-navbar .nav-link:hover {
+         color: #C9A227 !important;
+      }
+
+      .page-header {
+         background: linear-gradient(135deg, #2B1D07 0%, #4A3010 100%);
+         color: #fff;
+         padding: 50px 0 40px;
+         text-align: center;
+      }
+
+      .page-header h1 {
+         font-size: 2.2rem;
+         font-weight: 800;
+         margin-bottom: 8px;
+         color: white;
+      }
+
+      .page-header p {
+         color: rgba(255, 255, 255, 0.7);
+         font-size: 1rem;
+      }
+
+      /* Upload card */
+      .upload-card {
+         background: #fff;
+         border-radius: 18px;
+         box-shadow: 0 8px 30px rgba(0, 0, 0, 0.09);
+         padding: 40px;
+         margin-top: -30px;
+         position: relative;
+         z-index: 1;
+         display: flex;
+         justify-content: center;
+         align-items: center;
+      }
+
+      .upload-area {
+         border: 2px dashed #c5cae9;
+         border-radius: 14px;
+         padding: 40px 20px;
+         text-align: center;
+         background: #f8f9ff;
+         transition: border-color 0.3s, background 0.3s;
+         cursor: pointer;
+      }
+
+      .upload-area:hover {
+         border-color: #C9A227;
+         background: #fff5f7;
+      }
+
+      .upload-area i {
+         font-size: 3rem;
+         color: #c5cae9;
+         margin-bottom: 14px;
+      }
+
+      .upload-area p {
+         color: #888;
+         margin: 0;
+         font-size: 0.95rem;
+      }
+
+      .btn-upload {
+         background: linear-gradient(90deg, #C9A227, #A07D1C);
+         color: #fff;
+         border: none;
+         border-radius: 50px;
+         padding: 13px 40px;
+         font-size: 1rem;
+         font-weight: 700;
+         cursor: pointer;
+         transition: transform 0.2s, box-shadow 0.2s;
+         margin-top: 18px;
+      }
+
+      .btn-upload:hover {
+         transform: translateY(-2px);
+         box-shadow: 0 8px 24px rgba(201, 162, 39, 0.35);
+      }
+
+      /* Result card */
+      .result-section {
+         margin-top: 36px;
+      }
+
+      .result-card {
+         background: #fff;
+         border-radius: 18px;
+         box-shadow: 0 8px 30px rgba(0, 0, 0, 0.09);
+         padding: 36px;
+      }
+
+      .result-card h3 {
+         font-weight: 800;
+         color: #1a1a2e;
+         margin-bottom: 24px;
+         font-size: 1.4rem;
+      }
+
+      .result-img {
+         border-radius: 12px;
+         border: 3px solid #C9A227;
+         max-width: 220px;
+         max-height: 220px;
+         object-fit: cover;
+         box-shadow: 0 4px 16px rgba(201, 162, 39, 0.2);
+      }
+
+      .inscription-box {
+         background: linear-gradient(135deg, #2B1D07, #4A3010);
+         color: #fff;
+         border-radius: 14px;
+         padding: 28px;
+         font-size: 1.3rem;
+         font-weight: 700;
+         line-height: 2;
+         min-height: 90px;
+         letter-spacing: 0.5px;
+         backdrop-filter: blur(6px);
+         border: 1px solid rgba(201, 162, 39, 0.35);
+      }
+
+      .inscription-word {
+         display: inline-block;
+         color: #ffd166;
+         font-weight: 800;
+         text-shadow: 0 0 10px rgba(255, 209, 102, 0.7), 0 0 20px rgba(255, 209, 102, 0.4);
+         margin-right: 6px;
+         animation: wordFadeIn 0.4s ease forwards;
+         opacity: 0;
+      }
+
+      @keyframes wordFadeIn {
+         from {
+            opacity: 0;
+            transform: translateY(6px);
+         }
+
+         to {
+            opacity: 1;
+            transform: translateY(0);
+         }
+      }
+
+      .year-badge {
+         background: #C9A227;
+         color: #fff;
+         display: inline-block;
+         padding: 6px 18px;
+         border-radius: 50px;
+         font-weight: 700;
+         font-size: 1rem;
+         margin-bottom: 16px;
+      }
+
+      .match-img {
+         border-radius: 10px;
+         margin: 5px;
+         border: 2px solid #ddd;
+         object-fit: cover;
+      }
+
+      .section-label {
+         font-size: 0.78rem;
+         font-weight: 700;
+         text-transform: uppercase;
+         letter-spacing: 1.5px;
+         color: #888;
+         margin-bottom: 10px;
+      }
+
+      #file-name-display {
+         font-size: 0.85rem;
+         color: #555;
+         margin-top: 8px;
+      }
+   </style>
+</head>
+
+<body>
+
+   <!-- Navbar -->
+   <nav class="navbar navbar-expand-lg main-navbar">
+      <div class="container">
+         <a class="navbar-brand" href="/"><i class="fa fa-search"
+               style="color:#C9A227; margin-right:8px;"></i>INSCRIPTION DETECTOR</a>
+         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNav"
+            aria-controls="mainNav" aria-expanded="false" style="border-color:rgba(255,255,255,0.3);">
+            <span style="color:#fff; font-size:1.4rem;">&#9776;</span>
+         </button>
+         <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ml-auto">
+               <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+               <li class="nav-item"><a class="nav-link active" href="/test">Testing</a></li>
+               <li class="nav-item"><a class="nav-link" href="/logout"><i class="fa fa-sign-out"></i> Logout</a></li>
+            </ul>
+         </div>
+      </div>
+   </nav>
+
+   <!-- Page Header -->
+   <div class="page-header">
+      <h1><i class="fa fa-image" style="color:#C9A227; margin-right:12px;"></i>Inscription Detection</h1>
+      <p>Upload an inscription image to detect and decode its historical content</p>
+   </div>
+
+   <!-- Upload Section -->
+   <div class="container" style="max-width:860px; padding-bottom:60px;">
+      <div class="upload-card">
+         <form action="" name="testForm" method="post" id="testForm" enctype="multipart/form-data">
+            <label class="upload-area" for="imageInput" id="uploadArea">
+               <div>
+                  <i class="fa fa-cloud-upload" id="uploadIcon"></i>
+                  <p><strong>Click to select</strong> or drag and drop your image here</p>
+                  <p style="font-size:0.8rem; color:#bbb;">Supported: JPG, PNG, JPEG</p>
+               </div>
+               <input type="file" id="imageInput" name="image" accept=".jpg,.png,.jpeg" style="display:none;" required>
+            </label>
+            <div id="file-name-display"></div>
+            <div class="text-center">
+               <button type="submit" class="btn-upload" id="btn-upload-submit">
+                  <i class="fa fa-search"></i> Detect Inscription
+               </button>
+            </div>
+         </form>
+      </div>
+
+      <!-- Results Section (only shown when results exist) -->
+      {% if image_filename %}
+      <div class="result-section">
+         <div class="result-card">
+            <h3><i class="fa fa-check-circle" style="color:#C9A227; margin-right:10px;"></i>Detection Results</h3>
+
+            <div class="row">
+               <!-- Uploaded Image -->
+               <div class="col-md-4 text-center mb-4">
+                  <p class="section-label">Uploaded Image</p>
+                  <img src="../static/dataset/{{ image_filename }}" class="result-img" alt="Uploaded inscription"
+                     onerror="this.style.display='none'">
+                  <p style="font-size:0.8rem; color:#888; margin-top:8px;">{{ image_filename }}</p>
+               </div>
+
+               <!-- Decoded Inscription -->
+               <div class="col-md-8 mb-4">
+                  <p class="section-label">Decoded Inscription Text</p>
+                  <div class="inscription-box" id="inscriptionBox">
+                     {% if inscription %}
+                     <!-- Text will be animated in via JS -->
+                     <span id="inscriptionData" data-text="{{ inscription }}" style="display:none;"></span>
+                     {% else %}
+                     <span style="color:rgba(255,255,255,0.4); font-style:italic;">No inscription text found for this
+                        image.</span>
+                     {% endif %}
+                  </div>
+
+                  {% if patient_details %}
+                  <div style="margin-top: 20px;">
+                     <p class="section-label">Matched Year / Period</p>
+                     {% for patient in patient_details %}
+                     <span class="year-badge"><i class="fa fa-calendar"></i> {{ patient['year'] }}</span>
+                     {% endfor %}
+                  </div>
+                  {% endif %}
+               </div>
+            </div>
+
+            <!-- Matched Training Images -->
+            {% if dimg %}
+            <div style="margin-top: 10px;">
+               <p class="section-label">Matched Reference Images</p>
+               <div>
+                  {% for row in dimg %}
+                  {% for img in row %}
+                  <img src="{{ url_for('static', filename='test/33/' + img) }}" class="match-img" width="100"
+                     height="100" alt="{{ img }}" onerror="this.style.display='none'">
+                  {% endfor %}
+                  {% endfor %}
+               </div>
+            </div>
+            {% endif %}
+
+         </div>
+      </div>
+      {% endif %}
+   </div>
+
+   <!-- Scripts -->
+   <script src="../static/js/jquery.min.js"></script>
+   <script src="../static/js/popper.min.js"></script>
+   <script src="../static/js/bootstrap.bundle.min.js"></script>
+   <script src="../static/js/plugin.js"></script>
+
+   <script>
+      // Show selected file name
+      document.getElementById('imageInput').addEventListener('change', function () {
+         const file = this.files[0];
+         const display = document.getElementById('file-name-display');
+         if (file) {
+            display.innerHTML = '<i class="fa fa-file-image-o"></i> Selected: <strong>' + file.name + '</strong>';
+            document.getElementById('uploadIcon').style.color = '#C9A227';
+         }
+      });
+
+      // Animate inscription text word by word (if available)
+      document.addEventListener("DOMContentLoaded", function () {
+         const dataEl = document.getElementById('inscriptionData');
+         if (!dataEl) return;
+         const inscriptionText = dataEl.getAttribute('data-text');
+         if (!inscriptionText) return;
+         const words = inscriptionText.split(' ');
+         const box = document.getElementById('inscriptionBox');
+         box.innerHTML = '';
+         let idx = 0;
+
+         function nextWord() {
+            if (idx < words.length) {
+               const span = document.createElement('span');
+               span.className = 'inscription-word';
+               span.textContent = words[idx];
+               box.appendChild(span);
+               idx++;
+               setTimeout(nextWord, 280);
+            }
+         }
+         nextWord();
+      });
+   </script>
+</body>
+
+</html>
